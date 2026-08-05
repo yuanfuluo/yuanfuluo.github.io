@@ -1,11 +1,11 @@
 {
-    "name": "yuanfuluo_site",
-    "short_name": "yuanfuluo_site",
+    "name": "Luo Yuan Fu — Portfolio",
+    "short_name": "Luo Yuan Fu",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#5B6CFF",
+    "theme_color": "#5B6CFF",
+    "description": "Portfolio of Luo Yuan Fu — mobile engineer based in Taiwan.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
