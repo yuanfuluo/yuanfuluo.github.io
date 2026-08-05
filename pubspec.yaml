@@ -59,7 +59,7 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/avatar.png
+    - assets/avatar.jpg
     - assets/icons/
     - assets/shots/
 

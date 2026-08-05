@@ -34,15 +34,6 @@ class ProjectLink {
   final LinkKind kind;
   final String url;
 
-  /// Overrides the default label for [kind].
+  /// Overrides the default label the UI derives from [kind].
   final String? label;
-
-  String get displayLabel {
-    if (label != null) return label!;
-    return switch (kind) {
-      LinkKind.appStore => 'App Store',
-      LinkKind.playStore => 'Google Play',
-      LinkKind.web => 'Website',
-    };
-  }
 }

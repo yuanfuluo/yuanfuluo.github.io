@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 /// Breakpoint above which the layout switches from stacked to side-by-side.
 const kWideBreakpoint = 760.0;
 
+/// Whether the viewport is wide enough for the side-by-side layout.
+bool isWideLayout(BuildContext context) =>
+    MediaQuery.sizeOf(context).width >= kWideBreakpoint;
+
 /// Max content width, so the page stays readable on very wide displays.
 const kContentWidth = 940.0;
 

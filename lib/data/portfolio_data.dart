@@ -7,7 +7,7 @@ class Profile {
   static const alias = 'Log';
   static const location = 'Taiwan';
   static const email = 'yuanfuluo@outlook.com';
-  static const avatarAsset = 'assets/avatar.png';
+  static const avatarAsset = 'assets/avatar.jpg';
 
   static const github = 'https://github.com/yuanfuluo';
   static const linkedIn = 'https://www.linkedin.com/in/yuanfuluo/';

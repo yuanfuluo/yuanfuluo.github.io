@@ -12,7 +12,7 @@ class ProjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isWide = MediaQuery.sizeOf(context).width >= kWideBreakpoint;
+    final isWide = isWideLayout(context);
 
     final info = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -70,7 +70,7 @@ class ProjectCard extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: () => openUrl(context, link.url),
                 icon: Icon(_iconFor(link.kind), size: 18),
-                label: Text(link.displayLabel),
+                label: Text(link.label ?? _labelFor(link.kind)),
               ),
           ],
         ),
@@ -106,6 +106,12 @@ class ProjectCard extends StatelessWidget {
     LinkKind.appStore => Icons.apple,
     LinkKind.playStore => Icons.shop_outlined,
     LinkKind.web => Icons.open_in_new,
+  };
+
+  static String _labelFor(LinkKind kind) => switch (kind) {
+    LinkKind.appStore => 'App Store',
+    LinkKind.playStore => 'Google Play',
+    LinkKind.web => 'Website',
   };
 }
 
@@ -147,7 +153,6 @@ class _Screenshot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final asset = project.screenshotAsset;
 
     return Container(
@@ -167,21 +172,22 @@ class _Screenshot extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         child: asset != null
             ? Image.asset(asset, fit: BoxFit.cover)
-            : _BrandTile(project: project, theme: theme),
+            : _BrandTile(project: project),
       ),
     );
   }
 }
 
 class _BrandTile extends StatelessWidget {
-  const _BrandTile({required this.project, required this.theme});
+  const _BrandTile({required this.project});
 
   final Project project;
-  final ThemeData theme;
 
   @override
   Widget build(BuildContext context) {
-    final accent = Color(project.accent ?? theme.colorScheme.primary.toARGB32());
+    final accent = project.accent != null
+        ? Color(project.accent!)
+        : Theme.of(context).colorScheme.primary;
 
     return DecoratedBox(
       decoration: BoxDecoration(
